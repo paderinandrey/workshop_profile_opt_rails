@@ -2,7 +2,7 @@
 
 ENV['RAILS_ENV'] = 'test'
 
-unless ENV['DISABLE_SIMPLECOV'] == 'true'
+if ENV['COVERAGE'] == 'true'
   require 'simplecov'
 
   SimpleCov.start 'rails' do
@@ -42,6 +42,24 @@ require 'paperclip/matchers'
 require 'capybara/rspec'
 require 'chewy/rspec'
 require 'email_spec/rspec'
+
+TestProf.configure do |config|
+  # путь для сохранения артефактов, например, отчётов ('tmp/test_prof' по умолчанию)
+  # config.output_dir = 'tmp/test_prof'
+
+  # использования уникальных имён для артефактов путём добавления временных меток в название
+  config.timestamps = true
+end
+
+# TestProf::EventProf.monitor(
+#   Paperclip::Attachment,
+#   'paperclip.proccess', :post_process
+# )
+
+# TestProf::EventProf.monitor(
+#   Chewy::Index.singleton_class,
+#   'chewy.import', :post_process
+# )
 
 Dir[Rails.root.join('spec', 'support', '**', '*.rb')].each { |f| require f }
 
@@ -118,7 +136,7 @@ RSpec.configure do |config|
     self.use_transactional_tests = true
   end
 
-  config.before(:each) do
+  config.before do
     Sidekiq::Testing.inline!
   end
 
@@ -166,3 +184,10 @@ def stub_reset_connection_pools
   allow(ActiveRecord::Base).to receive(:establish_connection)
   allow(RedisConfiguration).to receive(:establish_pool)
 end
+
+# BCrypt::Engine.cost = 1
+
+# puts '----->><<----------------'
+# exit(true)
+
+# I18n.backend.load_translations

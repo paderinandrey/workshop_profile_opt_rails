@@ -196,7 +196,7 @@ end
 
 group :development, :test do
   # Interactive Debugging tools
-  gem 'debug', '~> 1.8'
+  gem 'debug', '~> 1.8', require: false
 
   # Generate fake data values
   gem 'faker', '~> 3.2'
@@ -208,8 +208,8 @@ group :development, :test do
   gem 'memory_profiler', require: false
   gem 'ruby-prof', require: false
   gem 'stackprof', require: false
-  gem 'vernier', "~> 1.1", require: false
-  gem 'test-prof', "1.4.0.rc.4"
+  gem 'test-prof', '1.4.0.rc.4'
+  gem 'vernier', '~> 1.1', require: false
 
   # RSpec runner for rails
   gem 'rspec-rails', '~> 6.0'
