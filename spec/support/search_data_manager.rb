@@ -59,8 +59,12 @@ RSpec.configure do |config|
     end
   end
 
-  config.before(:each) do
-    Chewy.strategy(:urgent)
+  config.before do |ex|
+    if ex.metadata[:search]
+      Chewy.strategy(:urgent)
+    else
+      Chewy.strategy(:bypass)
+    end
   end
 
   config.around :each, :search do |example|
