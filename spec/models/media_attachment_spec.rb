@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe MediaAttachment do
+RSpec.describe MediaAttachment, :paperclip do
   describe 'local?' do
     subject { media_attachment.local? }
 

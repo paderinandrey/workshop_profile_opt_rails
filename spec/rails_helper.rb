@@ -51,15 +51,29 @@ TestProf.configure do |config|
   config.timestamps = true
 end
 
-# TestProf::EventProf.monitor(
-#   Paperclip::Attachment,
-#   'paperclip.proccess', :post_process
-# )
+TestProf::EventProf.monitor(
+  Paperclip::Attachment,
+  'paperclip.process', :post_process
+)
 
-# TestProf::EventProf.monitor(
-#   Chewy::Index.singleton_class,
-#   'chewy.import', :post_process
-# )
+TestProf::EventProf.monitor(
+  Chewy::Index.singleton_class,
+  'chewy.import', :import!, :import, :bulk
+)
+
+module Paperclip::Testing
+  class << self
+    def real? = !@fake
+    def fake! = @fake = true
+    def real! = @fake = false
+  end
+end
+
+Paperclip::Attachment.prepend(
+  Module.new do
+    def post_processing = super && Paperclip::Testing.real?
+  end
+)
 
 Dir[Rails.root.join('spec', 'support', '**', '*.rb')].each { |f| require f }
 
@@ -136,6 +150,14 @@ RSpec.configure do |config|
     self.use_transactional_tests = true
   end
 
+  config.before do |ex|
+    if ex.metadata[:paperclip]
+      Paperclip::Testing.real!
+    else
+      Paperclip::Testing.fake!
+    end
+  end
+
   config.before do
     Sidekiq::Testing.inline!
   end
@@ -184,10 +206,3 @@ def stub_reset_connection_pools
   allow(ActiveRecord::Base).to receive(:establish_connection)
   allow(RedisConfiguration).to receive(:establish_pool)
 end
-
-# BCrypt::Engine.cost = 1
-
-# puts '----->><<----------------'
-# exit(true)
-
-# I18n.backend.load_translations
