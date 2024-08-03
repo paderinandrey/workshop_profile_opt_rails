@@ -42,7 +42,7 @@ RSpec.describe ActivityPub::Activity::Move do
     end
 
     context 'when all conditions are met' do
-      it 'sets moved on old account, followers unfollow old account, followers request the new account' do
+      it 'sets moved on old account, followers unfollow old account, followers request the new account', :sidekiq_inline do
         expect(old_account.reload.moved_to_account_id)
           .to eq new_account.id
         expect(follower)

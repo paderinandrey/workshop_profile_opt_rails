@@ -25,16 +25,22 @@ RSpec.describe UnblockService do
 
     before do
       sender.block!(bob)
-      stub_request(:post, 'http://example.com/inbox').to_return(status: 200)
-      subject.call(sender, bob)
+      # stub_request(:post, 'http://example.com/inbox').to_return(status: 200)
+      # subject.call(sender, bob)
     end
 
     it 'destroys the blocking relation' do
+      subject.call(sender, bob)
       expect(sender.blocking?(bob)).to be false
     end
 
+    # it 'sends an unblock activity', :sidekiq_inline do
+    #   expect(a_request(:post, 'http://example.com/inbox')).to have_been_made.once
+    # end
     it 'sends an unblock activity' do
-      expect(a_request(:post, 'http://example.com/inbox')).to have_been_made.once
+      expect do
+        subject.call(sender, bob)
+      end.to change(ActivityPub::DeliveryWorker.jobs, :size).by(1)
     end
   end
 end

@@ -15,7 +15,7 @@ RSpec.describe BlockDomainService do
 
   describe 'for a suspension' do
     before do
-      Sidekiq::Testing.fake!
+      # Sidekiq::Testing.fake!
 
       local_account.follow!(bad_account)
       bystander.follow!(local_account)
@@ -51,7 +51,7 @@ RSpec.describe BlockDomainService do
   end
 
   describe 'for a silence with reject media' do
-    it 'does not mark the domain as blocked, but silences accounts with an appropriate silencing date, clears media', :aggregate_failures do
+    it 'does not mark the domain as blocked, but silences accounts with an appropriate silencing date, clears media', :aggregate_failures, :sidekiq_inline do
       subject.call(DomainBlock.create!(domain: 'evil.org', severity: :silence, reject_media: true))
 
       expect(DomainBlock.blocked?('evil.org')).to be false

@@ -257,7 +257,7 @@ RSpec.describe ActivityPub::FetchRemoteStatusService do
         end
       end
 
-      it 'creates statuses but not more than limit allows' do
+      it 'creates statuses but not more than limit allows', :sidekiq_inline do
         expect { subject.call(object[:id], prefetched_body: Oj.dump(object)) }
           .to change { sender.statuses.count }.by_at_least(2)
           .and change { sender.statuses.count }.by_at_most(3)
@@ -307,7 +307,7 @@ RSpec.describe ActivityPub::FetchRemoteStatusService do
         end
       end
 
-      it 'creates statuses but not more than limit allows' do
+      it 'creates statuses but not more than limit allows', :sidekiq_inline do
         expect { subject.call(object[:id], prefetched_body: Oj.dump(object)) }
           .to change { sender.statuses.count }.by_at_least(2)
           .and change { sender.statuses.count }.by_at_most(3)

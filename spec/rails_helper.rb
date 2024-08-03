@@ -158,8 +158,12 @@ RSpec.configure do |config|
     end
   end
 
-  config.before do
-    Sidekiq::Testing.inline!
+  config.before do |ex|
+    if ex.metadata[:sidekiq_inline]
+      Sidekiq::Testing.inline!
+    else
+      Sidekiq::Testing.fake!
+    end
   end
 
   config.before :each, type: :cli do

@@ -29,20 +29,28 @@ RSpec.describe RejectFollowService do
 
     before do
       FollowRequest.create(account: bob, target_account: sender)
-      stub_request(:post, bob.inbox_url).to_return(status: 200)
-      subject.call(bob, sender)
+      # stub_request(:post, bob.inbox_url).to_return(status: 200)
+      # subject.call(bob, sender)
     end
 
     it 'removes follow request' do
+      subject.call(bob, sender)
       expect(bob.requested?(sender)).to be false
     end
 
     it 'does not create follow relation' do
+      subject.call(bob, sender)
       expect(bob.following?(sender)).to be false
     end
 
+    # it 'sends a reject activity', :sidekiq_inline do
+    #   expect(a_request(:post, bob.inbox_url)).to have_been_made.once
+    # end
+
     it 'sends a reject activity' do
-      expect(a_request(:post, bob.inbox_url)).to have_been_made.once
+      expect do
+        subject.call(bob, sender)
+      end.to change(ActivityPub::DeliveryWorker.jobs, :size).by(1)
     end
   end
 end

@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe RemoveDomainsFromFollowersService do
-  before { Sidekiq::Testing.fake! }
+  # before { Sidekiq::Testing.fake! }
 
   describe '#call' do
     context 'with account followers' do

@@ -25,16 +25,22 @@ RSpec.describe RemoveFromFollowersService do
 
     before do
       Follow.create(account: sender, target_account: bob)
-      stub_request(:post, sender.inbox_url).to_return(status: 200)
-      subject.call(bob, sender)
+      # stub_request(:post, sender.inbox_url).to_return(status: 200)
+      # subject.call(bob, sender)
     end
 
     it 'does not create follow relation' do
+      subject.call(bob, sender)
       expect(bob.followed_by?(sender)).to be false
     end
 
+    # it 'sends a reject activity', :sidekiq_inline do
+    #   expect(a_request(:post, sender.inbox_url)).to have_been_made.once
+    # end
     it 'sends a reject activity' do
-      expect(a_request(:post, sender.inbox_url)).to have_been_made.once
+      expect do
+        subject.call(bob, sender)
+      end.to change(ActivityPub::DeliveryWorker.jobs, :size).by(1)
     end
   end
 end

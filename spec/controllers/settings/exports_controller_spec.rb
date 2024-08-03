@@ -39,7 +39,7 @@ describe Settings::ExportsController do
     end
 
     it 'queues BackupWorker job by 1' do
-      Sidekiq::Testing.fake!
+      # Sidekiq::Testing.fake!
 
       expect do
         post :create

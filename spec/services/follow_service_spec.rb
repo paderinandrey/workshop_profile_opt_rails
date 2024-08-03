@@ -141,17 +141,24 @@ RSpec.describe FollowService do
   context 'when remote ActivityPub account' do
     let(:bob) { Fabricate(:account, username: 'bob', domain: 'example.com', protocol: :activitypub, inbox_url: 'http://example.com/inbox') }
 
-    before do
-      stub_request(:post, 'http://example.com/inbox').to_return(status: 200, body: '', headers: {})
-      subject.call(sender, bob)
-    end
+    # before do
+    #   stub_request(:post, 'http://example.com/inbox').to_return(status: 200, body: '', headers: {})
+    #   subject.call(sender, bob)
+    # end
 
     it 'creates follow request' do
+      subject.call(sender, bob)
       expect(FollowRequest.find_by(account: sender, target_account: bob)).to_not be_nil
     end
 
+    # it 'sends a follow activity to the inbox', :sidekiq_inline do
+    #   expect(a_request(:post, 'http://example.com/inbox')).to have_been_made.once
+    # end
+
     it 'sends a follow activity to the inbox' do
-      expect(a_request(:post, 'http://example.com/inbox')).to have_been_made.once
+      expect do
+        subject.call(sender, bob)
+      end.to change(ActivityPub::DeliveryWorker.jobs, :size).by(1)
     end
   end
 end

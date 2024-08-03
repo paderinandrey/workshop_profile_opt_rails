@@ -46,21 +46,21 @@ RSpec.describe RemoveStatusService do
       expect(redis).to have_received(:publish).with('timeline:public:media', Oj.dump(event: :delete, payload: status.id.to_s))
     end
 
-    it 'sends Delete activity to followers' do
+    it 'sends Delete activity to followers', :sidekiq_inline do
       subject.call(status)
 
       expect(delete_delivery(hank, status))
         .to have_been_made.once
     end
 
-    it 'sends Delete activity to rebloggers' do
+    it 'sends Delete activity to rebloggers', :sidekiq_inline do
       subject.call(status)
 
       expect(delete_delivery(bill, status))
         .to have_been_made.once
     end
 
-    it 'remove status from notifications' do
+    it 'remove status from notifications', :sidekiq_inline do
       expect { subject.call(status) }.to change {
         Notification.where(activity_type: 'Favourite', from_account: jeff, account: alice).count
       }.from(1).to(0)
@@ -87,7 +87,7 @@ RSpec.describe RemoveStatusService do
     let!(:original_status) { Fabricate(:status, account: alice, text: 'Hello ThisIsASecret', visibility: :private) }
     let!(:status) { ReblogService.new.call(alice, original_status) }
 
-    it 'sends Undo activity to followers' do
+    it 'sends Undo activity to followers', :sidekiq_inline do
       subject.call(status)
 
       expect(undo_delivery(hank, original_status))
@@ -99,7 +99,7 @@ RSpec.describe RemoveStatusService do
     let!(:original_status) { Fabricate(:status, account: alice, text: 'Hello ThisIsASecret', visibility: :public) }
     let!(:status) { ReblogService.new.call(alice, original_status) }
 
-    it 'sends Undo activity to followers' do
+    it 'sends Undo activity to followers', :sidekiq_inline do
       subject.call(status)
 
       expect(undo_delivery(hank, original_status))
@@ -111,7 +111,7 @@ RSpec.describe RemoveStatusService do
     let!(:original_status) { Fabricate(:status, account: bill, text: 'Hello ThisIsASecret', visibility: :public) }
     let!(:status) { ReblogService.new.call(alice, original_status) }
 
-    it 'sends Undo activity to followers' do
+    it 'sends Undo activity to followers', :sidekiq_inline do
       subject.call(status)
 
       expect(undo_delivery(bill, original_status))

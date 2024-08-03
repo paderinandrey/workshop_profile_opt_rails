@@ -24,17 +24,23 @@ RSpec.describe BlockService do
   describe 'remote ActivityPub' do
     let(:bob) { Fabricate(:account, username: 'bob', protocol: :activitypub, domain: 'example.com', inbox_url: 'http://example.com/inbox') }
 
-    before do
-      stub_request(:post, 'http://example.com/inbox').to_return(status: 200)
-      subject.call(sender, bob)
-    end
+    # before do
+    #   stub_request(:post, 'http://example.com/inbox').to_return(status: 200)
+    #   subject.call(sender, bob)
+    # end
 
     it 'creates a blocking relation' do
+      subject.call(sender, bob)
       expect(sender.blocking?(bob)).to be true
     end
 
+    # it 'sends a block activity', :sidekiq_inline do
+    #   expect(a_request(:post, 'http://example.com/inbox')).to have_been_made.once
+    # end
     it 'sends a block activity' do
-      expect(a_request(:post, 'http://example.com/inbox')).to have_been_made.once
+      expect do
+        subject.call(sender, bob)
+      end.to change(ActivityPub::DeliveryWorker.jobs, :size).by(1)
     end
   end
 end

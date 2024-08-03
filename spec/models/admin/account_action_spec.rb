@@ -47,7 +47,7 @@ RSpec.describe Admin::AccountAction do
       end
 
       it 'queues Admin::SuspensionWorker by 1' do
-        Sidekiq::Testing.fake!
+        # Sidekiq::Testing.fake!
 
         expect do
           subject
@@ -82,7 +82,7 @@ RSpec.describe Admin::AccountAction do
     end
 
     it 'sends notification, log the action, and closes other reports', :aggregate_failures do
-      Sidekiq::Testing.fake!
+      # Sidekiq::Testing.fake!
       other_report = Fabricate(:report, target_account: target_account)
 
       expect { subject }
