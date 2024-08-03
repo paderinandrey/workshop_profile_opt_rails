@@ -18,12 +18,14 @@ require 'bundler/setup' # Set up gems listed in the Gemfile.
 # Speed up boot time by caching expensive operations.
 # Snippet from https://github.com/Shopify/bootsnap
 require 'bootsnap'
-env = ENV['RAILS_ENV'] || "development"
+env = ENV['RAILS_ENV'] || 'development'
 Bootsnap.setup(
-  cache_dir:            ENV.fetch("BOOTSNAP_CACHE_DIR", "tmp/cache"),
-  development_mode:     env == 'development',
-  load_path_cache:      true,
-  compile_cache_iseq:   true,
-  compile_cache_yaml:   false,
-  compile_cache_json:   false
+  cache_dir: ENV.fetch('BOOTSNAP_CACHE_DIR', 'tmp/cache'),
+  development_mode: env == 'development',
+  load_path_cache: true,
+  compile_cache_iseq: true,
+  compile_cache_yaml: false,
+  compile_cache_json: false
 )
+
+GC.disable if env == 'test'
