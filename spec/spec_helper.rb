@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'test_prof/recipes/rspec/sample'
+
 RSpec.configure do |config|
   config.example_status_persistence_file_path = 'tmp/cache/rspec/examples.txt'
   config.expect_with :rspec do |expectations|
@@ -45,6 +47,9 @@ end
 def json_str_to_hash(str)
   JSON.parse(str, symbolize_names: true)
 end
+
+# debugger
+# Faker::Config.locale = 'en'
 
 def serialized_record_json(record, serializer, adapter: nil)
   options = { serializer: serializer }
