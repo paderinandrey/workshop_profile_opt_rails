@@ -3,10 +3,10 @@
 require 'rails_helper'
 
 describe 'Featured Tags Suggestions API' do
-  let(:user)    { Fabricate(:user) }
-  let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  # let(:user)    { Fabricate(:user) }
+  # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
   let(:scopes)  { 'read:accounts' }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
   let(:account) { Fabricate(:account, user: user) }
 
   describe 'GET /api/v1/featured_tags/suggestions' do

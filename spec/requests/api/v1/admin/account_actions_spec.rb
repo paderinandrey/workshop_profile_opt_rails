@@ -2,12 +2,12 @@
 
 require 'rails_helper'
 
-RSpec.describe 'Account actions' do
-  let(:role)    { UserRole.find_by(name: 'Admin') }
-  let(:user)    { Fabricate(:user, role: role) }
-  let(:scopes)  { 'admin:write admin:write:accounts' }
-  let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+RSpec.describe 'Account actions', :admin_request do
+  # let(:role)    { UserRole.find_by(name: 'Admin') }
+  # let(:user)    { Fabricate(:user, role: role) }
+  let(:scopes) { 'admin:write admin:write:accounts' }
+  # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   shared_examples 'a successful notification delivery' do
     it 'notifies the user about the action taken' do

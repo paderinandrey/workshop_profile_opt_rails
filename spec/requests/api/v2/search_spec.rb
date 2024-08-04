@@ -4,7 +4,7 @@ require 'rails_helper'
 
 describe 'Search API' do
   # We test ES search separately
-  before { allow(Chewy).to receive(:enabled?) { false } }
+  before { allow(Chewy).to receive(:enabled?).and_return(false) }
 
   context 'with token' do
     let(:user)    { Fabricate(:user) }

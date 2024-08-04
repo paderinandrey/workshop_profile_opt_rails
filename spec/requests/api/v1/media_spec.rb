@@ -3,10 +3,10 @@
 require 'rails_helper'
 
 RSpec.describe 'Media' do
-  let(:user)    { Fabricate(:user) }
-  let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  # let(:user)    { Fabricate(:user) }
+  # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
   let(:scopes)  { 'write:media' }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   describe 'GET /api/v1/media/:id' do
     subject do

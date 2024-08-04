@@ -34,7 +34,7 @@ describe AccountFilter do
       expect(filter.results).to contain_exactly(remote_account_one)
     end
 
-    it 'works with domain first and origin local' do
+    it 'works with domain first and origin local', :with_clean_fixture do
       filter = described_class.new(by_domain: 'example.org', origin: 'local')
       expect(filter.results).to contain_exactly(local_account)
     end

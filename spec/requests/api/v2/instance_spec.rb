@@ -3,9 +3,9 @@
 require 'rails_helper'
 
 describe 'Instances' do
-  let(:user)    { Fabricate(:user) }
-  let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id) }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let(:user)    { Fabricate(:user) }
+  # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id) }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   describe 'GET /api/v2/instance' do
     context 'when logged out' do

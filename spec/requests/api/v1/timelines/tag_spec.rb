@@ -3,10 +3,10 @@
 require 'rails_helper'
 
 RSpec.describe 'Tag' do
-  let(:user) { Fabricate(:user) }
-  let(:scopes)  { 'read:statuses' }
-  let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let(:user) { Fabricate(:user) }
+  let(:scopes) { 'read:statuses' }
+  # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   shared_examples 'a successful request to the tag timeline' do
     it 'returns the expected statuses', :aggregate_failures do

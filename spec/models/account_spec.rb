@@ -892,7 +892,7 @@ RSpec.describe Account do
     end
 
     describe 'alphabetic' do
-      it 'sorts by alphabetic order of domain and username' do
+      it 'sorts by alphabetic order of domain and username', :with_clean_fixture do
         matches = [
           { username: 'a', domain: 'a' },
           { username: 'b', domain: 'a' },
@@ -948,7 +948,7 @@ RSpec.describe Account do
     end
 
     describe 'local' do
-      it 'returns an array of accounts who do not have a domain' do
+      it 'returns an array of accounts who do not have a domain', :with_clean_fixture do
         local_account = Fabricate(:account, domain: nil)
         _account_with_domain = Fabricate(:account, domain: 'example.com')
         expect(described_class.without_internal.local).to contain_exactly(local_account)
@@ -956,7 +956,7 @@ RSpec.describe Account do
     end
 
     describe 'partitioned' do
-      it 'returns a relation of accounts partitioned by domain' do
+      it 'returns a relation of accounts partitioned by domain', :with_clean_fixture do
         matches = %w(a b a b)
         matches.size.times.to_a.shuffle.each do |index|
           matches[index] = Fabricate(:account, domain: matches[index])
@@ -967,7 +967,7 @@ RSpec.describe Account do
     end
 
     describe 'recent' do
-      it 'returns a relation of accounts sorted by recent creation' do
+      it 'returns a relation of accounts sorted by recent creation', :with_clean_fixture do
         matches = Array.new(2) { Fabricate(:account) }
         expect(described_class.without_internal.recent).to match_array(matches)
       end
@@ -1006,12 +1006,12 @@ RSpec.describe Account do
         unconfirmed_unapproved.user.update(approved: false)
       end
 
-      it 'returns every usable non-suspended account' do
+      it 'returns every usable non-suspended account', :with_clean_fixture do
         expect(described_class.searchable).to contain_exactly(silenced_local, silenced_remote, local_account, remote_account)
         expect(described_class.searchable).to_not include(suspended_local, suspended_remote, unconfirmed, unapproved)
       end
 
-      it 'does not mess with previously-applied scopes' do
+      it 'does not mess with previously-applied scopes', :with_clean_fixture do
         expect(described_class.where.not(id: remote_account.id).searchable).to contain_exactly(silenced_local, silenced_remote, local_account)
       end
     end

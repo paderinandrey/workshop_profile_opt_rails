@@ -52,7 +52,7 @@ describe ApplicationController do
   end
 
   describe 'helper_method :single_user_mode?' do
-    it 'returns false if it is in single_user_mode but there is no account' do
+    it 'returns false if it is in single_user_mode but there is no account', :with_clean_fixture do
       allow(Rails.configuration.x).to receive(:single_user_mode).and_return(true)
       expect(controller.view_context.single_user_mode?).to be false
     end

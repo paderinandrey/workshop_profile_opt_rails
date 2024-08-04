@@ -3,12 +3,12 @@
 require 'rails_helper'
 
 RSpec.describe 'API V2 Filters Statuses' do
-  let(:user)         { Fabricate(:user) }
-  let(:token)        { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  # let(:user)         { Fabricate(:user) }
+  # let(:token)        { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
   let(:filter)       { Fabricate(:custom_filter, account: user.account) }
   let(:other_user)   { Fabricate(:user) }
   let(:other_filter) { Fabricate(:custom_filter, account: other_user.account) }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   describe 'GET /api/v2/filters/:filter_id/statuses' do
     let(:scopes) { 'read:filters' }

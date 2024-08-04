@@ -10,8 +10,8 @@ RSpec.describe 'Deleting profile images' do
       header: fixture_file_upload('attachment.jpg', 'image/jpeg')
     )
   end
-  let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: account.user.id, scopes: scopes) }
-  let(:scopes)  { 'write:accounts' }
+  let(:token) { Fabricate(:accessible_access_token, resource_owner_id: account.user.id, scopes: scopes) }
+  let(:scopes) { 'write:accounts' }
   let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   describe 'DELETE /api/v1/profile' do

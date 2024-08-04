@@ -103,7 +103,7 @@ RSpec.describe User do
 
   describe 'scopes' do
     describe 'recent' do
-      it 'returns an array of recent users ordered by id' do
+      it 'returns an array of recent users ordered by id', :with_clean_fixture do
         first_user = Fabricate(:user)
         second_user = Fabricate(:user)
         expect(described_class.recent).to eq [second_user, first_user]
@@ -111,7 +111,7 @@ RSpec.describe User do
     end
 
     describe 'confirmed' do
-      it 'returns an array of users who are confirmed' do
+      it 'returns an array of users who are confirmed', :with_clean_fixture do
         Fabricate(:user, confirmed_at: nil)
         confirmed_user = Fabricate(:user, confirmed_at: Time.zone.now)
         expect(described_class.confirmed).to contain_exactly(confirmed_user)
@@ -119,7 +119,7 @@ RSpec.describe User do
     end
 
     describe 'signed_in_recently' do
-      it 'returns a relation of users who have signed in during the recent period' do
+      it 'returns a relation of users who have signed in during the recent period', :with_clean_fixture do
         recent_sign_in_user = Fabricate(:user, current_sign_in_at: within_duration_window_days.ago)
         Fabricate(:user, current_sign_in_at: exceed_duration_window_days.ago)
 

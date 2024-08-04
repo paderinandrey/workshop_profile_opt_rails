@@ -11,7 +11,7 @@ describe PublishAnnouncementReactionWorker do
     let(:announcement) { Fabricate(:announcement) }
     let(:name) { 'name value' }
 
-    it 'sends the announcement and name to the service when subscribed' do
+    it 'sends the announcement and name to the service when subscribed', :with_clean_fixture do
       allow(redis).to receive(:exists?).and_return(true)
       allow(redis).to receive(:publish)
 

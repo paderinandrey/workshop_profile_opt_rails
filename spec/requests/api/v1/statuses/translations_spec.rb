@@ -3,10 +3,10 @@
 require 'rails_helper'
 
 describe 'API V1 Statuses Translations' do
-  let(:user)  { Fabricate(:user) }
-  let(:token) { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  # let(:user)  { Fabricate(:user) }
+  # let(:token) { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
   let(:scopes)  { 'read:statuses' }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   context 'with an application token' do
     let(:token) { Fabricate(:accessible_access_token, resource_owner_id: nil, scopes: scopes) }

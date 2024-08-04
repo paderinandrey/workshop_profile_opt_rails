@@ -4,10 +4,12 @@ require 'rails_helper'
 
 RSpec.describe 'Confirmations' do
   let(:confirmed_at) { nil }
-  let(:user)         { Fabricate(:user, confirmed_at: confirmed_at) }
-  let(:token)        { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  let(:scopes)       { 'read:accounts write:accounts' }
-  let(:headers)      { { 'Authorization' => "Bearer #{token.token}" } }
+  let(:user_attributes) { { confirmed_at: confirmed_at } }
+
+  # let(:user)         { Fabricate(:user, confirmed_at: confirmed_at) }
+  # let(:token)        { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  let(:scopes) { 'read:accounts write:accounts' }
+  # let(:headers)      { { 'Authorization' => "Bearer #{token.token}" } }
 
   describe 'POST /api/v1/emails/confirmations' do
     subject do

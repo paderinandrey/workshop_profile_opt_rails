@@ -17,7 +17,7 @@ describe Admin::Metrics::Measure::NewUsersMeasure do
         Fabricate :user, created_at: 0.days.ago
       end
 
-      it 'returns correct user counts' do
+      it 'returns correct user counts', :with_clean_fixture do
         expect(subject.data.size)
           .to eq(3)
         expect(subject.data.map(&:symbolize_keys))

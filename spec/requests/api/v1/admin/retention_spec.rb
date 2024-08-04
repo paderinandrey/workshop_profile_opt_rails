@@ -2,10 +2,10 @@
 
 require 'rails_helper'
 
-describe 'Admin Retention' do
-  let(:user)    { Fabricate(:user, role: UserRole.find_by(name: 'Admin')) }
-  let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+describe 'Admin Retention', :admin_request do
+  # let(:user)    { Fabricate(:user, role: UserRole.find_by(name: 'Admin')) }
+  # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
   let(:account) { Fabricate(:account) }
 
   describe 'GET /api/v1/admin/retention' do

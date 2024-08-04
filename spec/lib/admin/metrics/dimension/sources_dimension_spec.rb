@@ -19,7 +19,7 @@ describe Admin::Metrics::Dimension::SourcesDimension do
       alice.update(created_by_application: app)
     end
 
-    it 'returns OAuth applications with user counts' do
+    it 'returns OAuth applications with user counts', :with_clean_fixture do
       expect(subject.data.size)
         .to eq(1)
       expect(subject.data.map(&:symbolize_keys))

@@ -3,11 +3,11 @@
 require 'rails_helper'
 
 RSpec.describe 'API V1 Statuses Favourited by Accounts' do
-  let(:user) { Fabricate(:user) }
+  # let(:user) { Fabricate(:user) }
   let(:scopes)  { 'read:accounts' }
   # let(:app)   { Fabricate(:application, name: 'Test app', website: 'http://testapp.com') }
-  let(:token) { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let(:token) { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
   let(:alice) { Fabricate(:account) }
   let(:bob)   { Fabricate(:account) }
 
