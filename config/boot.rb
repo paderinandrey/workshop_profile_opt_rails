@@ -28,4 +28,4 @@ Bootsnap.setup(
   compile_cache_json: false
 )
 
-GC.disable if env == 'test'
+# GC.disable if env == 'test'

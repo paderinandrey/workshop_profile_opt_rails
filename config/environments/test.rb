@@ -58,8 +58,16 @@ Rails.application.configure do
   # Raise exceptions for disallowed deprecations.
   config.active_support.disallowed_deprecation = :raise
 
+  # config.i18n.load_path = Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}', '*.{rb,yml}', '**', '*.{rb,yml}', '*.{rb,yml}')]
+  # config.i18n.load_path = Dir[Rails.root.join('config', 'locales', 'en.yml')]
+  # config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '*.en.yml')]
+  config.i18n.available_locales = [:en]
   config.i18n.default_locale = :en
-  config.i18n.fallbacks = true
+  # config.i18n.fallbacks = true
+  config.i18n.fallbacks = [:en]
+
+  # config.i18n.fallbacks = [:en]
+  # config.i18n.available_locales = %i(en tr es de fr it pl lt sk ro hr cs cn nl sv no fi da pt cs)
 
   # Tell Active Support which deprecation messages to disallow.
   config.active_support.disallowed_deprecation_warnings = []

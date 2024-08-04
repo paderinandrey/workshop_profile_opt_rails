@@ -10,6 +10,8 @@ gem 'rails', '~> 7.1.1'
 gem 'thor', '~> 1.2'
 
 gem 'dotenv'
+# gem 'anyway_config', '~> 2.0'
+# gem 'figaro'
 gem 'haml-rails', '~>2.0'
 gem 'pg', '~> 1.5'
 gem 'pghero'
