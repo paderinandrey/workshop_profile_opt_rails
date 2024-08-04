@@ -1,13 +1,19 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'pundit/rspec'
+# require 'pundrequire 'pundit/rspec'it/rspec'
 
 RSpec.describe AccountModerationNotePolicy do
   subject { described_class }
 
   let(:admin)   { Fabricate(:user, role: UserRole.find_by(name: 'Admin')).account }
   let(:john)    { Fabricate(:account) }
+
+  around do |example|
+    I18n.with_locale(:en) do
+      example.run
+    end
+  end
 
   permissions :create? do
     context 'when staff' do

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require 'rails_helper'
-require 'pundit/rspec'
+# require 'pundit/rspec'
 
 RSpec.describe DomainBlockPolicy do
   subject { described_class }
