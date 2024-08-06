@@ -52,9 +52,6 @@ RSpec.describe Trends::Tags do
 
       it 'calculates and re-calculates scores' do
         expect(subject.query.limit(10).to_a).to eq [tag_cats, tag_ocs]
-      end
-
-      it 'omits hashtags below threshold' do
         expect(subject.query.limit(10).to_a).to_not include(tag_dogs)
       end
     end

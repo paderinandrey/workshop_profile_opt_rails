@@ -43,20 +43,10 @@ RSpec.describe BatchedRemoveStatusService do
 
   it 'notifies streaming API of followers', :sidekiq_inline do
     expect(redis).to have_received(:publish).with("timeline:#{jeff.id}", any_args).at_least(:once)
-  end
-
-  it 'notifies streaming API of public timeline', :sidekiq_inline do
     expect(redis).to have_received(:publish).with('timeline:public', any_args).at_least(:once)
   end
 
   it 'sends delete activity to followers', :sidekiq_inline do
     expect(a_request(:post, 'http://example.com/inbox')).to have_been_made.at_least_once
   end
-
-  # it 'sends delete activity to followers' do
-  #   # expect(a_request(:post, 'http://example.com/inbox')).to have_been_made.at_least_once
-  #   expect do
-  #     subject.call([status_alice_hello, status_alice_other])
-  #   end.to change(ActivityPub::DeliveryWorker.jobs, :size).by(1)
-  # end
 end

@@ -1009,9 +1009,6 @@ RSpec.describe Account do
       it 'returns every usable non-suspended account', :with_clean_fixture do
         expect(described_class.searchable).to contain_exactly(silenced_local, silenced_remote, local_account, remote_account)
         expect(described_class.searchable).to_not include(suspended_local, suspended_remote, unconfirmed, unapproved)
-      end
-
-      it 'does not mess with previously-applied scopes', :with_clean_fixture do
         expect(described_class.where.not(id: remote_account.id).searchable).to contain_exactly(silenced_local, silenced_remote, local_account)
       end
     end

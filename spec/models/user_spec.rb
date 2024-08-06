@@ -487,9 +487,6 @@ RSpec.describe User do
 
     it 'revokes all access tokens' do
       expect(Doorkeeper::AccessToken.active_for(user).count).to eq 0
-    end
-
-    it 'revokes streaming access for all access tokens' do
       expect(redis_pipeline_stub).to have_received(:publish).with("timeline:access_token:#{access_token.id}", Oj.dump(event: :kill)).once
     end
 

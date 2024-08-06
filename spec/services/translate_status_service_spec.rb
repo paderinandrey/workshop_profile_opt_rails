@@ -32,19 +32,10 @@ RSpec.describe TranslateStatusService do
       allow(TranslationService).to receive_messages(configured?: true, configured: translation_service)
     end
 
-    it 'returns translated status content' do
-      expect(service.call(status, 'es').content).to eq '<p>Hola</p>'
-    end
-
     it 'returns source language' do
+      expect(service.call(status, 'es').content).to eq '<p>Hola</p>'
       expect(service.call(status, 'es').detected_source_language).to eq 'en'
-    end
-
-    it 'returns translation provider' do
       expect(service.call(status, 'es').provider).to eq 'Dummy'
-    end
-
-    it 'returns original status' do
       expect(service.call(status, 'es').status).to eq status
     end
 
@@ -157,9 +148,6 @@ RSpec.describe TranslateStatusService do
         it 'returns formatted poll options' do
           expect(source_texts.size).to eq 3
           expect(source_texts.values).to eq %w(<p>Hello</p> Blue Green)
-        end
-
-        it 'has a first key with content' do
           expect(source_texts.keys.first).to eq :content
         end
 

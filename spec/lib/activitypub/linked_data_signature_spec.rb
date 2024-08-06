@@ -102,9 +102,6 @@ RSpec.describe ActivityPub::LinkedDataSignature do
     it 'contains signature' do
       expect(subject['signature']).to be_a Hash
       expect(subject['signature']['signatureValue']).to be_present
-    end
-
-    it 'can be verified again' do
       expect(described_class.new(subject).verify_actor!).to eq sender
     end
   end

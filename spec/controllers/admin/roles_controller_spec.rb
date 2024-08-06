@@ -166,11 +166,8 @@ describe Admin::RolesController do
     end
 
     context 'when user does not have permission to manage roles' do
-      it 'returns http forbidden' do
+      it 'returns http forbidden & does not update the role' do
         expect(response).to have_http_status(403)
-      end
-
-      it 'does not update the role' do
         expect(role.reload.name).to eq 'Bar'
       end
     end
@@ -179,11 +176,8 @@ describe Admin::RolesController do
       let(:permissions) { UserRole::FLAGS[:manage_roles] }
 
       context 'when role has permissions the user doesn\'t' do
-        it 'renders edit template' do
+        it 'renders edit template & does not update the role' do
           expect(response).to render_template(:edit)
-        end
-
-        it 'does not update the role' do
           expect(role.reload.name).to eq 'Bar'
         end
       end
@@ -192,11 +186,8 @@ describe Admin::RolesController do
         let(:permissions) { UserRole::FLAGS[:manage_roles] | UserRole::FLAGS[:manage_users] }
 
         context 'when user outranks the role' do
-          it 'redirects to roles page' do
+          it 'redirects to roles page & updates the role' do
             expect(response).to redirect_to(admin_roles_path)
-          end
-
-          it 'updates the role' do
             expect(role.reload.name).to eq 'Baz'
           end
         end
@@ -204,11 +195,8 @@ describe Admin::RolesController do
         context 'when role outranks user' do
           let(:role_position) { current_role.position + 1 }
 
-          it 'returns http forbidden' do
+          it 'returns http forbidden & does not update the role' do
             expect(response).to have_http_status(403)
-          end
-
-          it 'does not update the role' do
             expect(role.reload.name).to eq 'Bar'
           end
         end

@@ -32,9 +32,6 @@ describe Auth::ChallengesController do
 
       it 'renders challenge' do
         expect(response).to render_template('auth/challenges/new')
-      end
-
-      it 'displays error' do
         expect(response.body).to include 'Invalid password'
       end
 

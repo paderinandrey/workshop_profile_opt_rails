@@ -273,9 +273,6 @@ RSpec.describe Notification do
         it 'preloads follow as nil' do
           expect(subject[3].type).to eq :follow
           expect(subject[3].target_status).to be_nil
-        end
-
-        it 'preloads follow_request as nill' do
           expect(subject[4].type).to eq :follow_request
           expect(subject[4].target_status).to be_nil
         end
@@ -315,9 +312,6 @@ RSpec.describe Notification do
         it 'replaces follow' do
           expect(subject[3].type).to eq :follow
           expect(subject[3].target_status).to be_nil
-        end
-
-        it 'replaces follow_request' do
           expect(subject[4].type).to eq :follow_request
           expect(subject[4].target_status).to be_nil
         end

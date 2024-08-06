@@ -33,9 +33,6 @@ RSpec.describe UpdateStatusService do
 
     it 'updates text' do
       expect(status.reload.text).to eq 'Bar'
-    end
-
-    it 'resets preview card' do
       expect(status.reload.preview_card).to be_nil
     end
 
@@ -72,15 +69,9 @@ RSpec.describe UpdateStatusService do
       subject.call(status, status.account_id, text: 'Foo', media_ids: [attached_media_attachment.id])
     end
 
-    it 'updates media attachments' do
-      expect(status.ordered_media_attachments).to eq [attached_media_attachment]
-    end
-
     it 'does not detach detached media attachments' do
+      expect(status.ordered_media_attachments).to eq [attached_media_attachment]
       expect(detached_media_attachment.reload.status_id).to eq status.id
-    end
-
-    it 'attaches attached media attachments' do
       expect(attached_media_attachment.reload.status_id).to eq status.id
     end
 
@@ -100,9 +91,6 @@ RSpec.describe UpdateStatusService do
 
     it 'does not detach media attachment' do
       expect(media_attachment.reload.status_id).to eq status.id
-    end
-
-    it 'updates the media attachment description' do
       expect(media_attachment.reload.description).to eq 'New description'
     end
 
@@ -118,7 +106,6 @@ RSpec.describe UpdateStatusService do
     let!(:voter) { Fabricate(:account) }
 
     before do
-      # Sidekiq::Testing.fake!
       status.update(poll: poll)
       VoteService.new.call(voter, poll, [0])
       subject.call(status, status.account_id, text: 'Foo', poll: { options: %w(Bar Baz Foo), expires_in: 5.days.to_i })

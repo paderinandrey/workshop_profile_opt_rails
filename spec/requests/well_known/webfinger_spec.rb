@@ -122,9 +122,6 @@ describe 'The /.well-known/webfinger endpoint' do
 
     it 'sets only a Vary Origin header' do
       expect(response.headers['Vary']).to eq('Origin')
-    end
-
-    it 'returns application/jrd+json' do
       expect(response.media_type).to eq 'application/jrd+json'
     end
 

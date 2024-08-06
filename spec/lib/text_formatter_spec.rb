@@ -71,9 +71,6 @@ RSpec.describe TextFormatter do
 
       it 'matches the full URL' do
         expect(subject).to include 'href="https://nic.みんな/"'
-      end
-
-      it 'has display URL' do
         expect(subject).to include '<span class="">nic.みんな/</span>'
       end
     end
@@ -229,9 +226,6 @@ RSpec.describe TextFormatter do
 
       it 'does not include the HTML in the URL' do
         expect(subject).to include '"http://example.com/b"'
-      end
-
-      it 'escapes the HTML' do
         expect(subject).to include '&lt;del&gt;b&lt;/del&gt;'
       end
     end
@@ -241,9 +235,6 @@ RSpec.describe TextFormatter do
 
       it 'does not include the HTML in the URL' do
         expect(subject).to include '"http://example.com/blahblahblahblah/a"'
-      end
-
-      it 'escapes the HTML' do
         expect(subject).to include '&lt;script&gt;alert(&quot;Hello&quot;)&lt;/script&gt;'
       end
     end

@@ -5,12 +5,9 @@ shared_examples 'AccountHeader' do |fabricator|
     let(:base64_attachment) { "data:image/jpeg;base64,#{Base64.encode64(attachment_fixture('attachment.jpg').read)}" }
     let(:account) { Fabricate(fabricator, header: base64_attachment) }
 
-    it 'saves header' do
+    it 'saves header & gives the header a file name' do
       expect(account.persisted?).to be true
       expect(account.header).to_not be_nil
-    end
-
-    it 'gives the header a file name' do
       expect(account.header_file_name).to_not be_blank
     end
 

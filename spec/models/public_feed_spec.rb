@@ -56,9 +56,6 @@ RSpec.describe PublicFeed do
 
         it 'includes remote instances statuses' do
           expect(subject).to include(remote_status.id)
-        end
-
-        it 'includes local statuses' do
           expect(subject).to include(local_status.id)
         end
       end
@@ -68,9 +65,6 @@ RSpec.describe PublicFeed do
 
         it 'includes remote instances statuses' do
           expect(subject).to include(remote_status.id)
-        end
-
-        it 'includes local statuses' do
           expect(subject).to include(local_status.id)
         end
       end

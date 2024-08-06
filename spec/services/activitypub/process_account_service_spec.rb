@@ -118,9 +118,6 @@ RSpec.describe ActivityPub::ProcessAccountService do
 
       it 'does not unsuspend it' do
         expect(subject.suspended?).to be true
-      end
-
-      it 'does not update any attributes' do
         expect(subject.display_name).to_not eq 'Hoge'
       end
     end
@@ -135,9 +132,6 @@ RSpec.describe ActivityPub::ProcessAccountService do
       it 'queues unsuspension worker' do
         subject
         expect(Admin::UnsuspensionWorker).to have_received(:perform_async)
-      end
-
-      it 'updates attributes' do
         expect(subject.display_name).to eq 'Hoge'
       end
     end

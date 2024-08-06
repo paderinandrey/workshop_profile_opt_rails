@@ -109,9 +109,6 @@ RSpec.describe ActivityPub::Activity::Update do
 
       it 'updates poll numbers' do
         expect(status.preloadable_poll.cached_tallies).to eq [0, 12]
-      end
-
-      it 'does not set status as edited' do
         expect(status.edited_at).to be_nil
       end
     end

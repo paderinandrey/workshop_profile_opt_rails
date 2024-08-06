@@ -15,9 +15,6 @@ RSpec.describe Oauth::TokensController do
 
     it 'revokes the token' do
       expect(access_token.reload.revoked_at).to_not be_nil
-    end
-
-    it 'removes web push subscription for token' do
       expect(Web::PushSubscription.where(access_token: access_token).count).to eq 0
     end
 

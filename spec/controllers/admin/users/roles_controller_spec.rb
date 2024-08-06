@@ -46,9 +46,6 @@ describe Admin::Users::RolesController do
 
       it 'updates user role' do
         expect(user.reload.role_id).to eq selected_role&.id
-      end
-
-      it 'redirects back to account page' do
         expect(response).to redirect_to(admin_account_path(user.account_id))
       end
     end
@@ -59,9 +56,6 @@ describe Admin::Users::RolesController do
 
       it 'does not update user role' do
         expect(user.reload.role_id).to eq previous_role&.id
-      end
-
-      it 'renders edit form' do
         expect(response).to render_template(:show)
       end
     end
@@ -73,9 +67,6 @@ describe Admin::Users::RolesController do
 
       it 'does not update user role' do
         expect(user.reload.role_id).to eq previous_role&.id
-      end
-
-      it 'returns http forbidden' do
         expect(response).to have_http_status(403)
       end
     end

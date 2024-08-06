@@ -34,9 +34,6 @@ RSpec.describe StatusesCleanupController do
       expect(user.account.statuses_cleanup_policy.enabled).to be true
       expect(user.account.statuses_cleanup_policy.keep_direct).to be false
       expect(user.account.statuses_cleanup_policy.keep_polls).to be true
-    end
-
-    it 'redirects' do
       expect(response).to redirect_to(statuses_cleanup_path)
     end
   end

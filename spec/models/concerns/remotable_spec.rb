@@ -44,15 +44,9 @@ RSpec.describe Remotable do
     foo_class.remotable_attachment :hoge, 1.kilobyte
   end
 
-  it 'defines a method #hoge_remote_url=' do
+  it 'defines a method #reset_hoge! & #download_hoge! #hoge_remote_url=' do
     expect(foo).to respond_to(:hoge_remote_url=)
-  end
-
-  it 'defines a method #reset_hoge!' do
     expect(foo).to respond_to(:reset_hoge!)
-  end
-
-  it 'defines a method #download_hoge!' do
     expect(foo).to respond_to(:download_hoge!)
   end
 

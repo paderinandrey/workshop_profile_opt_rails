@@ -16,9 +16,6 @@ RSpec.describe NotificationPolicy do
 
     it 'sets pending_requests_count' do
       expect(subject.pending_requests_count).to eq 1
-    end
-
-    it 'sets pending_notifications_count' do
       expect(subject.pending_notifications_count).to eq 2
     end
   end

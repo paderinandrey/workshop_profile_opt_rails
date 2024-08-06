@@ -21,9 +21,6 @@ describe SearchQueryParser do
   context 'with operator' do
     it 'consumes "+"' do
       expect(parser.operator).to parse('+')
-    end
-
-    it 'consumes "-"' do
       expect(parser.operator).to parse('-')
     end
   end
@@ -43,33 +40,12 @@ describe SearchQueryParser do
   context 'with clause' do
     it 'consumes "foo"' do
       expect(parser.clause).to parse('foo')
-    end
-
-    it 'consumes "-foo"' do
       expect(parser.clause).to parse('-foo')
-    end
-
-    it 'consumes "foo:bar"' do
       expect(parser.clause).to parse('foo:bar')
-    end
-
-    it 'consumes "-foo:bar"' do
       expect(parser.clause).to parse('-foo:bar')
-    end
-
-    it 'consumes \'foo:"hello world"\'' do
       expect(parser.clause).to parse('foo:"hello world"')
-    end
-
-    it 'consumes \'-foo:"hello world"\'' do
       expect(parser.clause).to parse('-foo:"hello world"')
-    end
-
-    it 'consumes "foo:"' do
       expect(parser.clause).to parse('foo:')
-    end
-
-    it 'consumes \'"\'' do
       expect(parser.clause).to parse('"')
     end
   end
@@ -77,21 +53,9 @@ describe SearchQueryParser do
   context 'with query' do
     it 'consumes "hello -world"' do
       expect(parser.query).to parse('hello -world')
-    end
-
-    it 'consumes \'foo "hello world"\'' do
       expect(parser.query).to parse('foo "hello world"')
-    end
-
-    it 'consumes "foo:bar hello"' do
       expect(parser.query).to parse('foo:bar hello')
-    end
-
-    it 'consumes \'"hello" world "\'' do
       expect(parser.query).to parse('"hello" world "')
-    end
-
-    it 'consumes "foo:bar bar: hello"' do
       expect(parser.query).to parse('foo:bar bar: hello')
     end
   end

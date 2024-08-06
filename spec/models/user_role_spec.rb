@@ -128,17 +128,8 @@ RSpec.describe UserRole do
 
     it 'returns a role' do
       expect(subject).to be_a(described_class)
-    end
-
-    it 'is identified as the everyone role' do
       expect(subject.everyone?).to be true
-    end
-
-    it 'has default permissions' do
       expect(subject.permissions).to eq described_class::FLAGS[:invite_users]
-    end
-
-    it 'has negative position' do
       expect(subject.position).to eq(described_class::NOBODY_POSITION)
     end
   end
@@ -148,17 +139,8 @@ RSpec.describe UserRole do
 
     it 'returns a role' do
       expect(subject).to be_a(described_class)
-    end
-
-    it 'is identified as the nobody role' do
       expect(subject.nobody?).to be true
-    end
-
-    it 'has no permissions' do
       expect(subject.permissions).to eq described_class::Flags::NONE
-    end
-
-    it 'has negative position' do
       expect(subject.position).to eq(described_class::NOBODY_POSITION)
     end
   end

@@ -22,13 +22,7 @@ RSpec.describe ProcessMentionsService do
 
     it 'creates a mention to the non-blocked account' do
       expect(non_blocked_account.mentions.where(status: status).count).to eq 1
-    end
-
-    it 'does not create a mention to the individually blocked account' do
       expect(individually_blocked_account.mentions.where(status: status).count).to eq 0
-    end
-
-    it 'does not create a mention to the domain-blocked account' do
       expect(domain_blocked_account.mentions.where(status: status).count).to eq 0
     end
   end

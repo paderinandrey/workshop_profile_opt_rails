@@ -460,9 +460,6 @@ RSpec.describe Status do
     it 'keeps conversation of parent node' do
       parent = Fabricate(:status, text: 'First')
       expect(described_class.create(account: alice, thread: parent, text: 'Response').conversation_id).to eq parent.conversation_id
-    end
-
-    it 'sets `local` to true for status by local account' do
       expect(described_class.create(account: alice, text: 'foo').local).to be true
     end
 

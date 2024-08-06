@@ -11,13 +11,7 @@ describe FormattingHelper do
 
     it 'renders the spoiler text' do
       expect(html).to include('<p>This is a spoiler&lt;&gt;</p><hr>')
-    end
-
-    it 'renders the status text' do
       expect(html).to include('<p>Hello world&lt;&gt;</p>')
-    end
-
-    it 'renders the poll' do
       expect(html).to include('<radio disabled="disabled">Yes&lt;&gt;</radio><br>')
     end
   end

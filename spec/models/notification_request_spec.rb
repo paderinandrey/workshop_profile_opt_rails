@@ -14,9 +14,6 @@ RSpec.describe NotificationRequest do
 
       it 'leaves request intact' do
         expect(subject.destroyed?).to be false
-      end
-
-      it 'updates notifications_count' do
         expect(subject.notifications_count).to eq 1
       end
     end

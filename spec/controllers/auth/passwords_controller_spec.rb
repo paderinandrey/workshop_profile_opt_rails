@@ -71,9 +71,6 @@ describe Auth::PasswordsController do
       it 'deactivates all sessions' do
         expect(user.session_activations.count).to eq 0
         expect { session_activation.reload }.to raise_error(ActiveRecord::RecordNotFound)
-      end
-
-      it 'revokes all access tokens' do
         expect(Doorkeeper::AccessToken.active_for(user).count).to eq 0
       end
 
