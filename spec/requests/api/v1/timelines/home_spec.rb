@@ -3,10 +3,7 @@
 require 'rails_helper'
 
 describe 'Home' do
-  # let(:user)    { Fabricate(:user) }
   let(:scopes)  { 'read:statuses' }
-  # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   describe 'GET /api/v1/timelines/home' do
     subject do
@@ -19,9 +16,10 @@ describe 'Home' do
 
     context 'when the timeline is available' do
       let(:home_statuses) { bob.statuses + ana.statuses }
-      let!(:bob)          { Fabricate(:account) }
-      let!(:tim)          { Fabricate(:account) }
-      let!(:ana)          { Fabricate(:account) }
+
+      let_it_be(:bob)          { Fabricate(:account) }
+      let_it_be(:tim)          { Fabricate(:account) }
+      let_it_be(:ana)          { Fabricate(:account) }
 
       before do
         user.account.follow!(bob)

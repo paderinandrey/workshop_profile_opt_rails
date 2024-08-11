@@ -5,7 +5,7 @@ require 'rails_helper'
 RSpec.describe Form::Import do
   subject { described_class.new(current_account: account, type: import_type, mode: import_mode, data: data) }
 
-  let(:account)     { Fabricate(:account) }
+  let_it_be(:account) { Fabricate(:account) }
   let(:data)        { fixture_file_upload(import_file) }
   let(:import_mode) { 'merge' }
 

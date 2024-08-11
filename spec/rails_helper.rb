@@ -51,6 +51,12 @@ TestProf.configure do |config|
   config.timestamps = true
 end
 
+require 'test_prof/recipes/rspec/let_it_be'
+TestProf::LetItBe.configure do |config|
+  config.default_modifiers[:refind] = true
+  config.report_duplicates = :raise
+end
+
 TestProf::EventProf.monitor(
   Paperclip::Attachment,
   'paperclip.process', :post_process
@@ -60,6 +66,8 @@ TestProf::EventProf.monitor(
   Chewy::Index.singleton_class,
   'chewy.import', :import!, :import, :bulk
 )
+
+require 'test_prof/autopilot'
 
 module Paperclip::Testing
   class << self

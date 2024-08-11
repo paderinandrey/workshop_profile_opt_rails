@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'test_prof/recipes/rspec/sample'
+require 'test_prof/recipes/rspec/factory_default'
 require 'pundit/rspec'
 require 'faker'
 

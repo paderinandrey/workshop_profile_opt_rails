@@ -3,14 +3,12 @@
 require 'rails_helper'
 
 describe '/api/v1/accounts' do
-  # let(:user)    { Fabricate(:user) }
-  let(:scopes)  { '' }
-  # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  let(:scopes) { '' }
+
+  let_it_be(:account) { Fabricate(:account) }
+  let_it_be(:other_account) { Fabricate(:account, username: 'bob') }
 
   describe 'GET /api/v1/accounts?id[]=:id' do
-    let(:account) { Fabricate(:account) }
-    let(:other_account) { Fabricate(:account) }
     let(:scopes) { 'read:accounts' }
 
     it 'returns expected response' do
@@ -26,8 +24,6 @@ describe '/api/v1/accounts' do
 
   describe 'GET /api/v1/accounts/:id' do
     context 'when logged out' do
-      let(:account) { Fabricate(:account) }
-
       it 'returns account entity as 200 OK', :aggregate_failures do
         get "/api/v1/accounts/#{account.id}"
 
@@ -50,7 +46,6 @@ describe '/api/v1/accounts' do
         get "/api/v1/accounts/#{account.id}", headers: headers
       end
 
-      let(:account) { Fabricate(:account) }
       let(:scopes) { 'read:accounts' }
 
       it 'returns account entity as 200 OK', :aggregate_failures do
@@ -69,7 +64,7 @@ describe '/api/v1/accounts' do
       post '/api/v1/accounts', headers: headers, params: { username: 'test', password: '12345678', email: 'hello@world.tld', agreement: agreement }
     end
 
-    let(:client_app) { Fabricate(:application) }
+    let_it_be(:client_app) { Fabricate(:application) }
     let(:token) { Doorkeeper::AccessToken.find_or_create_for(application: client_app, resource_owner: nil, scopes: 'read write', use_refresh_token: false) }
     let(:agreement) { nil }
 
@@ -99,7 +94,10 @@ describe '/api/v1/accounts' do
 
   describe 'POST /api/v1/accounts/:id/follow' do
     let(:scopes) { 'write:follows' }
-    let(:other_account) { Fabricate(:account, username: 'bob', locked: locked) }
+
+    before do
+      other_account.update!(locked:)
+    end
 
     context 'when posting to an other account' do
       subject do
@@ -191,7 +189,6 @@ describe '/api/v1/accounts' do
     end
 
     let(:scopes) { 'write:follows' }
-    let(:other_account) { Fabricate(:account, username: 'bob') }
 
     before do
       user.account.follow!(other_account)
@@ -213,7 +210,8 @@ describe '/api/v1/accounts' do
     end
 
     let(:scopes) { 'write:follows' }
-    let(:other_account) { Fabricate(:account, username: 'bob') }
+
+    # let_it_be(:other_account) { Fabricate(:account, username: 'bob') }
 
     before do
       other_account.follow!(user.account)
@@ -235,7 +233,6 @@ describe '/api/v1/accounts' do
     end
 
     let(:scopes) { 'write:blocks' }
-    let(:other_account) { Fabricate(:account, username: 'bob') }
 
     before do
       user.account.follow!(other_account)
@@ -258,7 +255,6 @@ describe '/api/v1/accounts' do
     end
 
     let(:scopes) { 'write:blocks' }
-    let(:other_account) { Fabricate(:account, username: 'bob') }
 
     before do
       user.account.block!(other_account)
@@ -280,7 +276,6 @@ describe '/api/v1/accounts' do
     end
 
     let(:scopes) { 'write:mutes' }
-    let(:other_account) { Fabricate(:account, username: 'bob') }
 
     before do
       user.account.follow!(other_account)
@@ -304,7 +299,6 @@ describe '/api/v1/accounts' do
     end
 
     let(:scopes) { 'write:mutes' }
-    let(:other_account) { Fabricate(:account, username: 'bob') }
 
     before do
       user.account.follow!(other_account)
@@ -328,7 +322,6 @@ describe '/api/v1/accounts' do
     end
 
     let(:scopes) { 'write:mutes' }
-    let(:other_account) { Fabricate(:account, username: 'bob') }
 
     before do
       user.account.follow!(other_account)
@@ -352,7 +345,6 @@ describe '/api/v1/accounts' do
     end
 
     let(:scopes) { 'write:mutes' }
-    let(:other_account) { Fabricate(:account, username: 'bob') }
 
     before do
       user.account.mute!(other_account)

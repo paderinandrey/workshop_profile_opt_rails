@@ -3,11 +3,17 @@
 require 'rails_helper'
 
 RSpec.describe Status do
-  subject { Fabricate(:status, account: alice) }
+  let_it_be(:default_account) { Fabricate(:account) }
 
-  let(:alice) { Fabricate(:account, username: 'alice') }
-  let(:bob)   { Fabricate(:account, username: 'bob') }
-  let(:other) { Fabricate(:status, account: bob, text: 'Skulls for the skull god! The enemy\'s gates are sideways!') }
+  subject { status }
+
+  before { Fabricate.set_fabricate_default(:account, default_account) }
+
+  let_it_be(:alice) { Fabricate(:account, username: 'alice') }
+  let_it_be(:bob)   { Fabricate(:account, username: 'bob') }
+  let_it_be(:other) { Fabricate(:status, account: bob, text: 'Skulls for the skull god! The enemy\'s gates are sideways!') }
+
+  let_it_be(:status) { Fabricate(:status, account: alice) }
 
   describe '#local?' do
     it 'returns true when no remote URI is set' do
@@ -330,10 +336,11 @@ RSpec.describe Status do
     end
   end
 
+  let_it_be(:tag_cats) { Fabricate(:tag, name: 'cats') }
+  let_it_be(:tag_dogs) { Fabricate(:tag, name: 'dogs') }
+  let_it_be(:tag_zebras) { Fabricate(:tag, name: 'zebras') }
+
   describe '.tagged_with' do
-    let(:tag_cats) { Fabricate(:tag, name: 'cats') }
-    let(:tag_dogs) { Fabricate(:tag, name: 'dogs') }
-    let(:tag_zebras) { Fabricate(:tag, name: 'zebras') }
     let!(:status_with_tag_cats) { Fabricate(:status, tags: [tag_cats]) }
     let!(:status_with_tag_dogs) { Fabricate(:status, tags: [tag_dogs]) }
     let!(:status_tagged_with_zebras) { Fabricate(:status, tags: [tag_zebras]) }
@@ -370,9 +377,9 @@ RSpec.describe Status do
   end
 
   describe '.tagged_with_all' do
-    let(:tag_cats) { Fabricate(:tag, name: 'cats') }
-    let(:tag_dogs) { Fabricate(:tag, name: 'dogs') }
-    let(:tag_zebras) { Fabricate(:tag, name: 'zebras') }
+    # let(:tag_cats) { Fabricate(:tag, name: 'cats') }
+    # let(:tag_dogs) { Fabricate(:tag, name: 'dogs') }
+    # let(:tag_zebras) { Fabricate(:tag, name: 'zebras') }
     let!(:status_with_tag_cats) { Fabricate(:status, tags: [tag_cats]) }
     let!(:status_with_tag_dogs) { Fabricate(:status, tags: [tag_dogs]) }
     let!(:status_tagged_with_zebras) { Fabricate(:status, tags: [tag_zebras]) }
@@ -406,9 +413,9 @@ RSpec.describe Status do
   end
 
   describe '.tagged_with_none' do
-    let(:tag_cats) { Fabricate(:tag, name: 'cats') }
-    let(:tag_dogs) { Fabricate(:tag, name: 'dogs') }
-    let(:tag_zebras) { Fabricate(:tag, name: 'zebras') }
+    # let(:tag_cats) { Fabricate(:tag, name: 'cats') }
+    # let(:tag_dogs) { Fabricate(:tag, name: 'dogs') }
+    # let(:tag_zebras) { Fabricate(:tag, name: 'zebras') }
     let!(:status_with_tag_cats) { Fabricate(:status, tags: [tag_cats]) }
     let!(:status_with_tag_dogs) { Fabricate(:status, tags: [tag_dogs]) }
     let!(:status_tagged_with_zebras) { Fabricate(:status, tags: [tag_zebras]) }

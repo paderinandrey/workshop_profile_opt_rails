@@ -2,29 +2,39 @@
 
 require 'rails_helper'
 
+# using TestProf::AnyFixture::DSL
+
 RSpec.describe 'Notifications' do
-  let(:user)    { Fabricate(:user, account_attributes: { username: 'alice' }) }
-  let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  let(:scopes)  { 'read:notifications write:notifications' }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let_it_be(:user) { fixture(:request_user) }
+  let_it_be(:user) { Fabricate(:user, account_attributes: { username: 'alice' }) }
+  # let(:token) { fixture(:request_token).refind.tap { _1.update!(scopes:) } }
+  # let(:account_attributes) { { username: 'alice' } }
+  # let(:user)    { Fabricate(:user, account_attributes: { username: 'alice' }) }
+  let(:scopes) { 'read:notifications write:notifications' }
+  let(:token) { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
+
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  # let_it_be(:notification) { Fabricate(:notification) }
 
   describe 'GET /api/v1/notifications' do
     subject do
       get '/api/v1/notifications', headers: headers, params: params
     end
 
-    let(:bob)    { Fabricate(:user) }
-    let(:tom)    { Fabricate(:user) }
+    let_it_be(:bob)    { Fabricate(:user) }
+    let_it_be(:tom)    { Fabricate(:user) }
     let(:params) { {} }
 
-    before do
-      first_status = PostStatusService.new.call(user.account, text: 'Test')
-      ReblogService.new.call(bob.account, first_status)
-      PostStatusService.new.call(bob.account, text: 'Hello @alice')
-      PostStatusService.new.call(tom.account, text: 'Hello @alice', visibility: :direct) # Filtered by default
-      FavouriteService.new.call(bob.account, first_status)
-      FavouriteService.new.call(tom.account, first_status)
-      FollowService.new.call(bob.account, user.account)
+    before_all do
+      Sidekiq::Testing.inline! do
+        first_status = PostStatusService.new.call(user.account, text: 'Test')
+        ReblogService.new.call(bob.account, first_status)
+        PostStatusService.new.call(bob.account, text: 'Hello @alice')
+        PostStatusService.new.call(tom.account, text: 'Hello @alice', visibility: :direct) # Filtered by default
+        FavouriteService.new.call(bob.account, first_status)
+        FavouriteService.new.call(tom.account, first_status)
+        FollowService.new.call(bob.account, user.account)
+      end
     end
 
     it_behaves_like 'forbidden for wrong scope', 'write write:notifications'
@@ -131,7 +141,9 @@ RSpec.describe 'Notifications' do
       get "/api/v1/notifications/#{notification.id}", headers: headers
     end
 
-    let(:notification) { Fabricate(:notification, account: user.account) }
+    let_it_be(:notification) { Fabricate(:notification, account: user.account) }
+
+    # before { notification.update!(account: user.account) }
 
     it_behaves_like 'forbidden for wrong scope', 'write write:notifications'
 
@@ -157,7 +169,8 @@ RSpec.describe 'Notifications' do
       post "/api/v1/notifications/#{notification.id}/dismiss", headers: headers
     end
 
-    let!(:notification) { Fabricate(:notification, account: user.account) }
+    let_it_be(:notification) { Fabricate(:notification, account: user.account) }
+    # before { notification.update!(account: user.account) }
 
     it_behaves_like 'forbidden for wrong scope', 'read read:notifications'
 
@@ -184,7 +197,7 @@ RSpec.describe 'Notifications' do
       post '/api/v1/notifications/clear', headers: headers
     end
 
-    before do
+    before_all do
       Fabricate(:notification, account: user.account)
     end
 

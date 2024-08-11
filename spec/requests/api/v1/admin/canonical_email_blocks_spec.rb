@@ -6,11 +6,17 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
   # let(:role)    { UserRole.find_by(name: 'Admin') }
   # let(:user)    { Fabricate(:user, role: role) }
   # let(:token)   { Fabricate(:accessible_access_token, resource_owner_id: user.id, scopes: scopes) }
-  let(:scopes)  { 'admin:read:canonical_email_blocks admin:write:canonical_email_blocks' }
+  subject { default_account }
+
+  let(:scopes) { 'admin:read:canonical_email_blocks admin:write:canonical_email_blocks' }
+
+  let_it_be(:default_account) { Fabricate(:account) }
+
+  before { Fabricate.set_fabricate_default(:account, default_account) }
   # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   describe 'GET /api/v1/admin/canonical_email_blocks' do
-    subject do
+    subject(:request) do
       get '/api/v1/admin/canonical_email_blocks', headers: headers, params: params
     end
 
@@ -21,25 +27,25 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
     it_behaves_like 'forbidden for wrong role', 'Moderator'
 
     it 'returns http success' do
-      subject
+      request
 
       expect(response).to have_http_status(200)
     end
 
     context 'when there is no canonical email block' do
       it 'returns an empty list' do
-        subject
+        request
 
         expect(body_as_json).to be_empty
       end
     end
 
     context 'when there are canonical email blocks' do
-      let!(:canonical_email_blocks) { Fabricate.times(5, :canonical_email_block) }
-      let(:expected_email_hashes)   { canonical_email_blocks.pluck(:canonical_email_hash) }
+      let_it_be(:canonical_email_blocks) { Fabricate.times(5, :canonical_email_block) }
+      let(:expected_email_hashes) { canonical_email_blocks.pluck(:canonical_email_hash) }
 
       it 'returns the correct canonical email hashes' do
-        subject
+        request
 
         expect(body_as_json.pluck(:canonical_email_hash)).to match_array(expected_email_hashes)
       end
@@ -48,7 +54,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
         let(:params) { { limit: 2 } }
 
         it 'returns only the requested number of canonical email blocks' do
-          subject
+          request
 
           expect(body_as_json.size).to eq(params[:limit])
         end
@@ -58,7 +64,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
         let(:params) { { since_id: canonical_email_blocks[1].id } }
 
         it 'returns only the canonical email blocks after since_id' do
-          subject
+          request
 
           canonical_email_blocks_ids = canonical_email_blocks.pluck(:id).map(&:to_s)
 
@@ -70,7 +76,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
         let(:params) { { max_id: canonical_email_blocks[3].id } }
 
         it 'returns only the canonical email blocks before max_id' do
-          subject
+          request
 
           canonical_email_blocks_ids = canonical_email_blocks.pluck(:id).map(&:to_s)
 
@@ -81,11 +87,11 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
   end
 
   describe 'GET /api/v1/admin/canonical_email_blocks/:id' do
-    subject do
+    subject(:id_request) do
       get "/api/v1/admin/canonical_email_blocks/#{canonical_email_block.id}", headers: headers
     end
 
-    let!(:canonical_email_block) { Fabricate(:canonical_email_block) }
+    let_it_be(:canonical_email_block) { Fabricate(:canonical_email_block) }
 
     it_behaves_like 'forbidden for wrong scope', 'read:statuses'
     it_behaves_like 'forbidden for wrong role', ''
@@ -93,7 +99,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
 
     context 'when the requested canonical email block exists' do
       it 'returns the requested canonical email block data correctly', :aggregate_failures do
-        subject
+        id_request
 
         expect(response).to have_http_status(200)
         json = body_as_json
@@ -113,7 +119,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
   end
 
   describe 'POST /api/v1/admin/canonical_email_blocks/test' do
-    subject do
+    subject(:post_request) do
       post '/api/v1/admin/canonical_email_blocks/test', headers: headers, params: params
     end
 
@@ -127,7 +133,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
       let(:params) { {} }
 
       it 'returns http bad request' do
-        subject
+        post_request
 
         expect(response).to have_http_status(400)
       end
@@ -138,7 +144,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
         let!(:canonical_email_block) { CanonicalEmailBlock.create(params) }
 
         it 'returns the expected canonical email hash', :aggregate_failures do
-          subject
+          post_request
 
           expect(response).to have_http_status(200)
           expect(body_as_json[0][:canonical_email_hash]).to eq(canonical_email_block.canonical_email_hash)
@@ -147,7 +153,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
 
       context 'when there is no matching canonical email block' do
         it 'returns an empty list', :aggregate_failures do
-          subject
+          post_request
 
           expect(response).to have_http_status(200)
           expect(body_as_json).to be_empty
@@ -157,7 +163,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
   end
 
   describe 'POST /api/v1/admin/canonical_email_blocks' do
-    subject do
+    subject(:post_email_blocks) do
       post '/api/v1/admin/canonical_email_blocks', headers: headers, params: params
     end
 
@@ -169,7 +175,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
     it_behaves_like 'forbidden for wrong role', 'Moderator'
 
     it 'returns the canonical_email_hash correctly', :aggregate_failures do
-      subject
+      post_email_blocks
 
       expect(response).to have_http_status(200)
       expect(body_as_json[:canonical_email_hash]).to eq(canonical_email_block.canonical_email_hash)
@@ -179,7 +185,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
       let(:params) { {} }
 
       it 'returns http unprocessable entity' do
-        subject
+        post_email_blocks
 
         expect(response).to have_http_status(422)
       end
@@ -189,7 +195,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
       let(:params) { { canonical_email_hash: 'dd501ce4e6b08698f19df96f2f15737e48a75660b1fa79b6ff58ea25ee4851a4' } }
 
       it 'returns the correct canonical_email_hash', :aggregate_failures do
-        subject
+        post_email_blocks
 
         expect(response).to have_http_status(200)
         expect(body_as_json[:canonical_email_hash]).to eq(params[:canonical_email_hash])
@@ -200,7 +206,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
       let(:params) { { email: 'example@email.com', canonical_email_hash: 'dd501ce4e6b08698f19df96f2f15737e48a75660b1fa79b6ff58ea25ee4851a4' } }
 
       it 'ignores the canonical_email_hash param', :aggregate_failures do
-        subject
+        post_email_blocks
 
         expect(response).to have_http_status(200)
         expect(body_as_json[:canonical_email_hash]).to eq(canonical_email_block.canonical_email_hash)
@@ -213,7 +219,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
       end
 
       it 'returns http unprocessable entity' do
-        subject
+        post_email_blocks
 
         expect(response).to have_http_status(422)
       end
@@ -221,11 +227,11 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
   end
 
   describe 'DELETE /api/v1/admin/canonical_email_blocks/:id' do
-    subject do
+    subject(:delete_request) do
       delete "/api/v1/admin/canonical_email_blocks/#{canonical_email_block.id}", headers: headers
     end
 
-    let!(:canonical_email_block) { Fabricate(:canonical_email_block) }
+    let_it_be(:canonical_email_block) { Fabricate(:canonical_email_block) }
 
     it_behaves_like 'forbidden for wrong scope', 'read:statuses'
 
@@ -233,7 +239,7 @@ RSpec.describe 'Canonical Email Blocks', :admin_request do
     it_behaves_like 'forbidden for wrong role', 'Moderator'
 
     it 'deletes the canonical email block', :aggregate_failures do
-      subject
+      delete_request
 
       expect(response).to have_http_status(200)
       expect(CanonicalEmailBlock.find_by(id: canonical_email_block.id)).to be_nil

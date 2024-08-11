@@ -9,23 +9,28 @@ require 'test_prof/ext/active_record_refind'
 using TestProf::Ext::ActiveRecordRefind
 
 RSpec.shared_context 'request:user', :user_request do
+  let(:scopes) { '' }
   let(:user_attributes) { {} }
+  let(:account_attributes) { {} }
+
+  let(:account) { fixture(:default_account).refind }
   let(:user)    { fixture(:request_user).refind }
-  let(:scopes)  { '' }
   let(:token)   { fixture(:request_token).refind.tap { _1.update!(scopes:) } }
   let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
   before do
     user.update(**user_attributes) if user_attributes.present?
+    user.account.update!(**account_attributes) if account_attributes.present?
   end
 end
 
 RSpec.shared_context 'request:admin', :admin_request do
+  include_context 'request:user'
   let(:role) { UserRole.find_by(name: 'Admin') }
-  let(:user) { fixture(:request_user).refind }
-  let(:scopes)  { '' }
-  let(:token)   { fixture(:request_token).refind.tap { _1.update!(scopes:) } }
-  let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
-  before { user.update(role:) }
+  # let(:user) { fixture(:request_user).refind }
+  # let(:scopes)  { '' }
+  # let(:token)   { fixture(:request_token).refind.tap { _1.update!(scopes:) } }
+  # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
+  before { user.update!(role:) }
 end
 
 RSpec.configure do |config|

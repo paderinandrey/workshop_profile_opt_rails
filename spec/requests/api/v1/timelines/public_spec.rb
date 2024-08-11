@@ -5,7 +5,13 @@ require 'rails_helper'
 describe 'Public' do
   # include_context 'request:user'
 
+  subject { default_account }
+
   let(:scopes) { 'read:statuses' }
+
+  let_it_be(:default_account) { Fabricate(:account) }
+
+  before { Fabricate.set_fabricate_default(:account, default_account) }
   # let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
 
   shared_examples 'a successful request to the public timeline' do
