@@ -34,6 +34,8 @@ RSpec.configure do |config|
 
   config.after :suite do
     FileUtils.rm_rf(Dir[Rails.root.join('spec', 'test_files')])
+    include Redisable
+    redis.del(redis.keys)
   end
 
   # Use the GitHub Annotations formatter for CI

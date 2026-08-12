@@ -210,9 +210,12 @@ group :development, :test do
   gem 'memory_profiler', require: false
   gem 'ruby-prof', require: false
   gem 'stackprof', require: false
-  gem 'test-prof', '1.4.0.rc.4'
-  gem 'test-prof-autopilot', '0.2.0.rc.1'
+  # gem 'test-prof', '1.4.0.rc.4'
+  # gem 'test-prof', '1.4.0.rc.4'
+  gem 'test-prof', github: 'test-prof/test-prof', branch: 'master'
+  # gem 'test-prof-autopilot', '0.2.0.rc.1'
   gem 'vernier', '~> 1.1', require: false
+  gem 'timecop'
 
   # RSpec runner for rails
   gem 'rspec-rails', '~> 6.0'

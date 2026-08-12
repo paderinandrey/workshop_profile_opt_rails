@@ -37,7 +37,7 @@ class PostStatusService < BaseService
     @options     = options
     @text        = @options[:text] || ''
     @in_reply_to = @options[:thread]
-
+    # debugger
     return idempotency_duplicate if idempotency_given? && idempotency_duplicate?
 
     validate_media!
@@ -48,14 +48,14 @@ class PostStatusService < BaseService
     else
       process_status!
     end
-
+    # debugger
     redis.setex(idempotency_key, 3_600, @status.id) if idempotency_given?
 
     unless scheduled?
       postprocess_status!
       bump_potential_friendship!
     end
-
+    # debugger
     @status
   end
 
@@ -116,6 +116,7 @@ class PostStatusService < BaseService
   end
 
   def postprocess_status!
+    # debugger
     process_hashtags_service.call(@status)
     Trends.tags.register(@status)
     LinkCrawlWorker.perform_async(@status.id)

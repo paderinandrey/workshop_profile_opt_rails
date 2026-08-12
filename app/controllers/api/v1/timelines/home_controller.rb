@@ -8,6 +8,7 @@ class Api::V1::Timelines::HomeController < Api::V1::Timelines::BaseController
 
   def show
     with_read_replica do
+      # debugger
       @statuses = load_statuses
       @relationships = StatusRelationshipsPresenter.new(@statuses, current_user&.account_id)
     end
@@ -25,6 +26,7 @@ class Api::V1::Timelines::HomeController < Api::V1::Timelines::BaseController
   end
 
   def preloaded_home_statuses
+    # debugger
     preload_collection home_statuses, Status
   end
 

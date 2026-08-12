@@ -20,6 +20,7 @@ class Feed
   protected
 
   def from_redis(limit, max_id, since_id, min_id)
+    # debugger
     max_id = '+inf' if max_id.blank?
     if min_id.blank?
       since_id   = '-inf' if since_id.blank?
@@ -27,7 +28,7 @@ class Feed
     else
       unhydrated = redis.zrangebyscore(key, "(#{min_id}", "(#{max_id}", limit: [0, limit], with_scores: true).map { |id| id.first.to_i }
     end
-
+    # debugger
     Status.where(id: unhydrated)
   end
 

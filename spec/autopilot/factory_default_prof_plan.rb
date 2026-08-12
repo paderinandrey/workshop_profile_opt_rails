@@ -36,6 +36,7 @@ puts paths.join("\n")
 
 puts 'RUN factory_prof ...'
 run :factory_prof, paths: report.paths, top_count: 10, rank_by: :time
+info(report)
 
 puts 'RUN factory_default_prof ...'
 

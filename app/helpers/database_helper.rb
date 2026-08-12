@@ -7,6 +7,7 @@ module DatabaseHelper
   module_function :replica_enabled?
 
   def with_read_replica(&block)
+    # debugger
     if replica_enabled?
       ApplicationRecord.connected_to(role: :reading, prevent_writes: true, &block)
     else

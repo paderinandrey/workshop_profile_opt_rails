@@ -7,6 +7,13 @@ GIT
       hkdf (~> 0.2)
       jwt (~> 2.0)
 
+GIT
+  remote: https://github.com/test-prof/test-prof.git
+  revision: f9b5743ecab3d270cf3e07d080241e0552fbf3ec
+  branch: master
+  specs:
+    test-prof (1.4.0)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -834,11 +841,9 @@ GEM
       unicode-display_width (>= 1.1.1, < 3)
     terrapin (1.0.1)
       climate_control
-    test-prof (1.4.0.rc.4)
-    test-prof-autopilot (0.2.0.rc.1)
-      test-prof (> 1.3.100, < 1.5.0)
     thor (1.3.1)
     tilt (2.3.0)
+    timecop (0.9.10)
     timeout (0.4.1)
     tpm-key_attestation (0.12.0)
       bindata (~> 2.4)
@@ -1050,9 +1055,9 @@ DEPENDENCIES
   stackprof
   stoplight (~> 4.1)
   strong_migrations
-  test-prof (= 1.4.0.rc.4)
-  test-prof-autopilot (= 0.2.0.rc.1)
+  test-prof!
   thor (~> 1.2)
+  timecop
   tty-prompt (~> 0.23)
   twitter-text (~> 3.1.0)
   tzinfo-data (~> 1.2023)

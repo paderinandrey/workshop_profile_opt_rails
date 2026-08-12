@@ -18,6 +18,7 @@ RSpec.shared_context 'request:user', :user_request do
   let(:token)   { fixture(:request_token).refind.tap { _1.update!(scopes:) } }
   let(:headers) { { 'Authorization' => "Bearer #{token.token}" } }
   before do
+    # debugger
     user.update(**user_attributes) if user_attributes.present?
     user.account.update!(**account_attributes) if account_attributes.present?
   end
@@ -48,4 +49,11 @@ RSpec.configure do |config|
       Fabricate(:accessible_access_token, resource_owner_id: fixture(:request_user).id)
     end
   end
+
+  # config.around(:suite, :transactional) do |suite|
+  #   ActiveRecord::Base.connection.begin_transaction(joinable:  false)
+
+  #   suite.run
+  #   ActiveRecord::Base.connection.rollback_transaction
+  # end
 end

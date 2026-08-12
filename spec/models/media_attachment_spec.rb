@@ -3,6 +3,13 @@
 require 'rails_helper'
 
 RSpec.describe MediaAttachment, :paperclip do
+  # subject { default_account }
+
+  # let_it_be(:default_account) { Fabricate(:account) }
+
+  # before { Fabricate.set_fabricate_default(:account, default_account) }
+  subject(:media_attachment) { described_class.new(remote_url: remote_url) }
+
   describe 'local?' do
     subject { media_attachment.local? }
 
@@ -26,7 +33,7 @@ RSpec.describe MediaAttachment, :paperclip do
   end
 
   describe 'needs_redownload?' do
-    subject { media_attachment.needs_redownload? }
+    subject(:needs_redownload) { media_attachment.needs_redownload? }
 
     let(:media_attachment) { described_class.new(remote_url: remote_url, file: file) }
 
@@ -37,7 +44,7 @@ RSpec.describe MediaAttachment, :paperclip do
         let(:remote_url) { 'remote_url' }
 
         it 'returns true' do
-          expect(subject).to be true
+          expect(needs_redownload).to be true
         end
       end
     end

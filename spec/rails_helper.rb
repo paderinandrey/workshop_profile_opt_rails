@@ -67,7 +67,24 @@ TestProf::EventProf.monitor(
   'chewy.import', :import!, :import, :bulk
 )
 
-require 'test_prof/autopilot'
+# TestProf::BeforeAll.configure do |config|
+#   # config.before(:begin) do
+#   #   ActiveRecord::Base.connection.begin_transaction(joinable:  false)
+#   #   # что-то выполняется до открытия транзакции
+#   # end
+#   # # config.after(:begin) do
+#   #   ActiveRecord::Base.connection.commit_db_transaction
+#   # # end
+
+#   config.after(:rollback) do
+#     # что-то выполняется после закрытия транзакции
+#     # ActiveRecord::Base.connection.rollback_transaction
+#     Redisable.redis.del(Redisable.redis.keys)
+#   end
+#   # before(:rollback) также доступен
+# end
+
+# require 'test_prof/autopilot'
 
 module Paperclip::Testing
   class << self
@@ -153,10 +170,26 @@ RSpec.configure do |config|
   config.include CommandLineHelpers, type: :cli
 
   config.around(:each, use_transactional_tests: false) do |example|
+    debugger
     self.use_transactional_tests = false
     example.run
     self.use_transactional_tests = true
   end
+
+  # config.around(:suite, :transactional) do |suite|
+  #   ActiveRecord::Base.connection.begin_transaction(joinable:  false)
+  #   binding.pry
+  #   suite.run
+  #   ActiveRecord::Base.connection.rollback_transaction
+  # end
+
+  # config.around(:example) do |context|
+  #   if context.metadata[:sidekiq_context]
+  #     Sidekiq::Testing.inline! do
+  #       context.run
+  #     end
+  #   end
+  # end
 
   config.before do |ex|
     if ex.metadata[:paperclip]
@@ -184,7 +217,7 @@ RSpec.configure do |config|
 
   config.after do
     Rails.cache.clear
-    redis.del(redis.keys)
+    # redis.del(redis.keys)
   end
 
   # Assign types based on dir name for non-inferred types
@@ -217,4 +250,14 @@ def stub_reset_connection_pools
   # (Avoids reset_connection_pools! in test env)
   allow(ActiveRecord::Base).to receive(:establish_connection)
   allow(RedisConfiguration).to receive(:establish_pool)
+end
+
+# Account
+# Status
+
+TestProf::BeforeAll.configure do |config|
+  config.after(:rollback) do
+    include Redisable
+    redis.del(redis.keys)
+  end
 end
